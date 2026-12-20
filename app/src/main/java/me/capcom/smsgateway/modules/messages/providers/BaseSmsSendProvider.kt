@@ -121,7 +121,7 @@ abstract class BaseSmsSendProvider(
         val subscriptionManager = SubscriptionsHelper.getSubscriptionsManager(context)
             ?: throw UnsupportedOperationException("SIM selection available from API 22")
 
-        val info = subscriptionManager.activeSubscriptionInfoList.find {
+        val info = subscriptionManager.activeSubscriptionInfoList.orEmpty().find {
             it.simSlotIndex == simNumber
         } ?: throw UnsupportedOperationException("SIM ${simNumber + 1} not found")
 

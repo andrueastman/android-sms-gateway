@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
     id 'com.google.devtools.ksp'
     id 'com.google.gms.google-services'
 }
@@ -10,12 +9,12 @@ ksp {
 }
 
 android {
-    compileSdk 34
+    compileSdk 37
 
     defaultConfig {
         applicationId "me.capcom.smsgateway"
         minSdk 23
-        targetSdk 33
+        targetSdk 37
         versionCode 1
         versionName "1.0.0"
 
@@ -23,6 +22,7 @@ android {
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
     signingConfigs {
         release {
@@ -36,6 +36,16 @@ android {
         debug {
             debuggable true
             manifestPlaceholders = [networkSecurityConfig: "@xml/network_security_config"]
+        }
+        minifiedDebug {
+            initWith debug
+            applicationIdSuffix ".minified"
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['debug']
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debugInsecure {
             debuggable true
@@ -58,9 +68,6 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = '1.8'
     }
     packagingOptions {
         exclude 'META-INF/INDEX.LIST'
@@ -87,7 +94,7 @@ configurations.all {
 dependencies {
     def ktor_version = "2.3.13"
     def okhttp_version = "4.10.0"
-    def room_version = "2.6.1"
+    def room_version = "2.8.5"
     def coroutines_version = "1.6.1"
     def work_version = "2.7.1"
     def koin_version = "3.4.0"
@@ -100,10 +107,8 @@ dependencies {
 
     implementation("io.ktor:ktor-server-core:$ktor_version")
     implementation("io.ktor:ktor-server-netty:$ktor_version")
-    implementation("io.ktor:ktor-server-compression:$ktor_version")
     implementation("io.ktor:ktor-server-status-pages:$ktor_version")
     implementation("io.ktor:ktor-server-content-negotiation:$ktor_version")
-    implementation("io.ktor:ktor-server-call-logging:$ktor_version")
     implementation("io.ktor:ktor-server-auth:$ktor_version")
     implementation("io.ktor:ktor-server-auth-jwt:$ktor_version")
 
@@ -119,8 +124,6 @@ dependencies {
 
     implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
-
-    implementation("androidx.preference:preference-ktx:1.2.0")
 
     implementation("androidx.core:core-ktx:1.8.0")
     implementation("androidx.appcompat:appcompat:1.4.2")
