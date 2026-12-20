@@ -45,6 +45,7 @@ import me.capcom.smsgateway.modules.localserver.routes.DocsRoutes
 import me.capcom.smsgateway.modules.localserver.routes.InboxRoutes
 import me.capcom.smsgateway.modules.localserver.routes.LogsRoutes
 import me.capcom.smsgateway.modules.localserver.routes.MessagesRoutes
+import me.capcom.smsgateway.modules.localserver.routes.SentRoutes
 import me.capcom.smsgateway.modules.localserver.routes.WebhooksRoutes
 import me.capcom.smsgateway.modules.notifications.NotificationsService
 import org.koin.android.ext.android.get
@@ -163,6 +164,10 @@ class WebService : Service() {
                         route("/messages") {
                             it.register(this)
                         }
+                    }
+                    route("/sent") {
+                        SentRoutes(me.capcom.smsgateway.modules.localserver.SentSmsProvider(contentResolver))
+                            .register(this)
                     }
                     InboxRoutes(applicationContext, get(), get(), get(), get()).let {
                         route("/inbox") {
