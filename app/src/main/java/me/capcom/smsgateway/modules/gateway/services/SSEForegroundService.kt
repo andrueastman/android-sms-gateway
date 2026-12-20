@@ -3,6 +3,7 @@ package me.capcom.smsgateway.modules.gateway.services
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
@@ -101,7 +102,15 @@ class SSEForegroundService : Service() {
             getString(R.string.listening_to_the_server_events)
         )
 
-        startForeground(NotificationsService.NOTIFICATION_ID_REALTIME_EVENTS, notification)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NotificationsService.NOTIFICATION_ID_REALTIME_EVENTS,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+            )
+        } else {
+            startForeground(NotificationsService.NOTIFICATION_ID_REALTIME_EVENTS, notification)
+        }
 
         sseManager.connect()
 

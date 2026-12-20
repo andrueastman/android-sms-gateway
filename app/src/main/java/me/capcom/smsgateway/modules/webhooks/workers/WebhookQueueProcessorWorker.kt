@@ -2,6 +2,7 @@ package me.capcom.smsgateway.modules.webhooks.workers
 
 import android.content.Context
 import androidx.work.BackoffPolicy
+import android.content.pm.ServiceInfo
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -438,7 +439,11 @@ class WebhookQueueProcessorWorker(
             applicationContext.getString(R.string.processing_webhook_queue)
         )
 
-        return ForegroundInfo(notificationId, notification)
+        return ForegroundInfo(
+            notificationId,
+            notification,
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        )
     }
 
     /**

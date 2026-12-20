@@ -22,6 +22,17 @@
 
 # Ktor Netty references these optional JVM-only integrations. Android uses the
 # JDK SSL and logging fallbacks, so their classes are intentionally not bundled.
+-keepattributes Signature
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class * extends androidx.work.InputMerger { public <init>(); }
+-keep class io.netty.channel.socket.nio.NioServerSocketChannel { public <init>(); }
+# Netty discovers these methods and channel handler type parameters by name.
+-keepclassmembernames class io.netty.buffer.AbstractByteBufAllocator { *; }
+-keepclassmembernames class io.netty.buffer.AdvancedLeakAwareByteBuf { *; }
+-keep public class io.netty.util.ReferenceCountUtil { *; }
+-keepnames class * extends io.netty.channel.ChannelInboundHandlerAdapter
+-keepnames class * extends io.netty.channel.ChannelOutboundHandlerAdapter
 -dontwarn io.netty.internal.tcnative.**
 -dontwarn java.lang.management.**
 -dontwarn org.apache.log4j.**

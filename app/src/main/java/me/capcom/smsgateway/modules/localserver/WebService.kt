@@ -3,6 +3,7 @@ package me.capcom.smsgateway.modules.localserver
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
@@ -225,7 +226,15 @@ class WebService : Service() {
             )
         )
 
-        startForeground(NotificationsService.NOTIFICATION_ID_LOCAL_SERVICE, notification)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NotificationsService.NOTIFICATION_ID_LOCAL_SERVICE,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
+            )
+        } else {
+            startForeground(NotificationsService.NOTIFICATION_ID_LOCAL_SERVICE, notification)
+        }
 
         return super.onStartCommand(intent, flags, startId)
     }

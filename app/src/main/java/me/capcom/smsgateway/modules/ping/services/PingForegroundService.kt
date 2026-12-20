@@ -3,6 +3,7 @@ package me.capcom.smsgateway.modules.ping.services
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
@@ -80,7 +81,15 @@ class PingForegroundService : Service() {
             getString(R.string.ping_service_is_active)
         )
 
-        startForeground(NotificationsService.NOTIFICATION_ID_PING_SERVICE, notification)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NotificationsService.NOTIFICATION_ID_PING_SERVICE,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+            )
+        } else {
+            startForeground(NotificationsService.NOTIFICATION_ID_PING_SERVICE, notification)
+        }
 
         return super.onStartCommand(intent, flags, startId)
     }

@@ -1,6 +1,7 @@
 package me.capcom.smsgateway.modules.messages.workers
 
 import android.content.Context
+import android.content.pm.ServiceInfo
 import androidx.work.BackoffPolicy
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -71,7 +72,11 @@ class SendMessagesWorker(appContext: Context, params: WorkerParameters) :
             applicationContext.getString(R.string.send_messages_notification)
         )
 
-        return ForegroundInfo(notificationId, notification)
+        return ForegroundInfo(
+            notificationId,
+            notification,
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        )
     }
 
     companion object {
