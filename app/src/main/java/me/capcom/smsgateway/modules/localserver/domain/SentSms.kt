@@ -1,14 +1,21 @@
 package me.capcom.smsgateway.modules.localserver.domain
 
+import com.google.gson.annotations.SerializedName
 import java.util.Date
 
 data class SentSms(
+    @SerializedName("id")
     val id: String,
+    @SerializedName("type")
     val type: String = "SMS",
     val sender: String? = null,
+    @SerializedName("recipient")
     val recipient: String?,
+    @SerializedName("contentPreview")
     val contentPreview: String,
+    @SerializedName("createdAt")
     val createdAt: Date,
+    @SerializedName("simNumber")
     val simNumber: Int? = null,
 )
 

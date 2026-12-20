@@ -1,7 +1,10 @@
 package me.capcom.smsgateway.modules.localserver.domain
 
+import com.google.gson.GsonBuilder
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Date
 
 class SentSmsTest {
     @Test
@@ -35,6 +38,27 @@ class SentSmsTest {
         ).page(limit = 1, offset = 1)
         assertEquals(3, page.total)
         assertEquals(listOf("sent:2"), page.items.map { it.id })
+    }
+
+    @Test
+    fun `serialized sent item keeps backend contract field names`() {
+        val json = GsonBuilder()
+            .setDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+            .create()
+            .toJson(
+                SentSms(
+                    id = "sent:42",
+                    recipient = "+15551234567",
+                    contentPreview = "hello",
+                    createdAt = Date(1234),
+                    simNumber = 1,
+                )
+            )
+
+        listOf("id", "type", "recipient", "contentPreview", "createdAt", "simNumber")
+            .forEach { assertTrue("missing $it in $json", json.contains("\"$it\":")) }
+        listOf("a", "b", "c", "d", "e", "f")
+            .forEach { assertTrue("unexpected obfuscated key $it in $json", !json.contains("\"$it\":")) }
     }
 
     @Test(expected = IllegalArgumentException::class)

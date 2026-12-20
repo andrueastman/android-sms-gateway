@@ -22,11 +22,19 @@
 
 # Ktor Netty references these optional JVM-only integrations. Android uses the
 # JDK SSL and logging fallbacks, so their classes are intentionally not bundled.
--keepattributes Signature
+-keepattributes Signature,InnerClasses,*Annotation*
 -keep class com.google.gson.reflect.TypeToken { *; }
 -keep class * extends com.google.gson.reflect.TypeToken
 -keep class * extends androidx.work.InputMerger { public <init>(); }
 -keep class io.netty.channel.socket.nio.NioServerSocketChannel { public <init>(); }
+# Netty ChannelInitializer uses a runtime-inherited @Sharable annotation to
+# allow Ktor's single initializer instance to serve multiple client sockets.
+-keep class io.netty.channel.ChannelInitializer { *; }
+-keep @io.netty.channel.ChannelHandler$Sharable class io.netty.channel.ChannelInitializer { *; }
+-keep @interface io.netty.channel.ChannelHandler$Sharable { *; }
+-keepclassmembers class me.capcom.smsgateway.modules.localserver.domain.SentSms {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
 # Netty discovers these methods and channel handler type parameters by name.
 -keepclassmembernames class io.netty.buffer.AbstractByteBufAllocator { *; }
 -keepclassmembernames class io.netty.buffer.AdvancedLeakAwareByteBuf { *; }
