@@ -32,7 +32,7 @@
 -keep class io.netty.channel.ChannelInitializer { *; }
 -keep @io.netty.channel.ChannelHandler$Sharable class io.netty.channel.ChannelInitializer { *; }
 -keep @interface io.netty.channel.ChannelHandler$Sharable { *; }
--keepclassmembers class me.capcom.smsgateway.modules.localserver.domain.SentSms {
+-keepclassmembers class ** {
     @com.google.gson.annotations.SerializedName <fields>;
 }
 # Netty discovers these methods and channel handler type parameters by name.

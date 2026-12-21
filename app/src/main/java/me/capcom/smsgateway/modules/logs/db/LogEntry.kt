@@ -3,6 +3,7 @@ package me.capcom.smsgateway.modules.logs.db
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.google.gson.JsonElement
+import com.google.gson.annotations.SerializedName
 
 
 @Entity(tableName = "logs_entries", indices = [androidx.room.Index(value = ["createdAt"])])
@@ -16,9 +17,13 @@ data class LogEntry(
     val createdAt: Long = System.currentTimeMillis(),
 ) {
     enum class Priority {
+        @SerializedName("DEBUG")
         DEBUG,
+        @SerializedName("INFO")
         INFO,
+        @SerializedName("WARN")
         WARN,
+        @SerializedName("ERROR")
         ERROR
     }
 }

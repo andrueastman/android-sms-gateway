@@ -1,6 +1,7 @@
 package me.capcom.smsgateway.modules.localserver.routes
 
 import android.content.Context
+import com.google.gson.annotations.SerializedName
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call
@@ -215,20 +216,32 @@ class InboxRoutes(
     }
 
     data class InboxMessage(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("type")
         val type: IncomingMessageType,
+        @SerializedName("sender")
         val sender: String,
+        @SerializedName("recipient")
         val recipient: String?,
+        @SerializedName("simNumber")
         val simNumber: Int?,
+        @SerializedName("contentPreview")
         val contentPreview: String,
+        @SerializedName("createdAt")
         val createdAt: Date,
+        @SerializedName("attachments")
         val attachments: List<AttachmentRef> = emptyList(),
     )
 
     data class AttachmentRef(
+        @SerializedName("partId")
         val partId: Long,
+        @SerializedName("name")
         val name: String,
+        @SerializedName("size")
         val size: Long,
+        @SerializedName("contentType")
         val contentType: String,
     )
 

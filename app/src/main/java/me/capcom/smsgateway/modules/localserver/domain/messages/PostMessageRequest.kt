@@ -5,25 +5,37 @@ import java.util.Date
 
 
 data class PostMessageRequest(
+    @SerializedName("id")
     val id: String?,
     @Deprecated("Use textMessage instead")
+    @SerializedName("message")
     val message: String?,
+    @SerializedName("phoneNumbers")
     val phoneNumbers: List<String>,
+    @SerializedName("simNumber")
     val simNumber: Int?,
+    @SerializedName("withDeliveryReport")
     val withDeliveryReport: Boolean?,
+    @SerializedName("isEncrypted")
     val isEncrypted: Boolean?,
+    @SerializedName("priority")
     val priority: Byte = 0,
 
+    @SerializedName("textMessage")
     val textMessage: TextMessage? = null,
+    @SerializedName("dataMessage")
     val dataMessage: DataMessage? = null,
+    @SerializedName("mmsMessage")
     val mmsMessage: MmsMessage? = null,
 
+    @SerializedName("deviceId")
     val deviceId: String? = null,
 
     @SerializedName("ttl")
     private val _ttl: Long?,
     @SerializedName("validUntil")
     private val _validUntil: Date?,
+    @SerializedName("scheduleAt")
     val scheduleAt: Date? = null,
 ) {
     val validUntil: Date?

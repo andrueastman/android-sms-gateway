@@ -1,5 +1,6 @@
 package me.capcom.smsgateway.modules.localserver.domain
 
+import com.google.gson.annotations.SerializedName
 import java.util.Date
 
 /**
@@ -19,12 +20,20 @@ import java.util.Date
  * device, so including it would not change the response.
  */
 data class Device(
+    @SerializedName("id")
     val id: String,
+    @SerializedName("name")
     val name: String,
+    @SerializedName("createdAt")
     val createdAt: Date,
+    @SerializedName("updatedAt")
     val updatedAt: Date,
+    @SerializedName("lastSeen")
     val lastSeen: Date,
+    @SerializedName("simCards")
     val simCards: List<SimCard> = emptyList(),
+    @SerializedName("publicKey")
     val publicKey: String? = null,
+    @SerializedName("keyVersion")
     val keyVersion: Int? = null,
 )

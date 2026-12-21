@@ -8,6 +8,7 @@ data class SentSms(
     val id: String,
     @SerializedName("type")
     val type: String = "SMS",
+    @SerializedName("sender")
     val sender: String? = null,
     @SerializedName("recipient")
     val recipient: String?,

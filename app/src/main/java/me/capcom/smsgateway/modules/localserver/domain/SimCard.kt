@@ -1,5 +1,7 @@
 package me.capcom.smsgateway.modules.localserver.domain
 
+import com.google.gson.annotations.SerializedName
+
 /**
  * Represents a SIM card in the device.
  *
@@ -10,9 +12,14 @@ package me.capcom.smsgateway.modules.localserver.domain
  * @property iccid Integrated Circuit Card Identifier (null if unavailable)
  */
 data class SimCard(
+    @SerializedName("slotIndex")
     val slotIndex: Int,
+    @SerializedName("simNumber")
     val simNumber: Int,
+    @SerializedName("phoneNumber")
     val phoneNumber: String?,
+    @SerializedName("carrierName")
     val carrierName: String?,
+    @SerializedName("iccid")
     val iccid: String?,
 )

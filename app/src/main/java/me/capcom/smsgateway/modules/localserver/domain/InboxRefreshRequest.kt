@@ -1,15 +1,21 @@
 package me.capcom.smsgateway.modules.localserver.domain
 
+import com.google.gson.annotations.SerializedName
 import me.capcom.smsgateway.domain.WebhookDelivery
 import me.capcom.smsgateway.modules.incoming.db.IncomingMessageType
 import java.util.Date
 
 data class InboxRefreshRequest(
+    @SerializedName("since")
     val since: Date,
+    @SerializedName("until")
     val until: Date,
+    @SerializedName("messageTypes")
     val messageTypes: Set<IncomingMessageType>? = null,
     @Deprecated("Replaced with webhookDelivery")
+    @SerializedName("triggerWebhooks")
     val triggerWebhooks: Boolean? = null,
+    @SerializedName("webhookDelivery")
     val webhookDelivery: WebhookDelivery? = null,
 ) {
     val period: Pair<Date, Date>
