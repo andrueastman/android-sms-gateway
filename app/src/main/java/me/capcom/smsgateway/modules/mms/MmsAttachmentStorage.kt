@@ -2,6 +2,7 @@ package me.capcom.smsgateway.modules.mms
 
 import android.content.Context
 import com.google.gson.Gson
+import com.google.gson.annotations.SerializedName
 import me.capcom.smsgateway.modules.logs.LogsService
 import me.capcom.smsgateway.modules.logs.db.LogEntry
 import java.io.File
@@ -146,7 +147,9 @@ class MmsAttachmentStorage(
     }
 
     private data class AttachmentMetadata(
+        @SerializedName("name")
         val name: String? = null,
+        @SerializedName("contentType")
         val contentType: String = DEFAULT_CONTENT_TYPE,
     ) {
         val displayName: String

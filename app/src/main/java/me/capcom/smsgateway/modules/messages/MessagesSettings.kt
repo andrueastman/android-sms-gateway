@@ -1,5 +1,6 @@
 package me.capcom.smsgateway.modules.messages
 
+import com.google.gson.annotations.SerializedName
 import me.capcom.smsgateway.modules.settings.Exporter
 import me.capcom.smsgateway.modules.settings.Importer
 import me.capcom.smsgateway.modules.settings.KeyValueStorage
@@ -9,21 +10,32 @@ class MessagesSettings(
     private val storage: KeyValueStorage,
 ) : Exporter, Importer {
     enum class Period(val duration: Long) {
+        @SerializedName("Disabled")
         Disabled(0L),
+        @SerializedName("PerMinute")
         PerMinute(60000L),
+        @SerializedName("Per30Minutes")
         Per30Minutes(1800000L),
+        @SerializedName("PerHour")
         PerHour(3600000L),
+        @SerializedName("PerDay")
         PerDay(86400000L),
     }
 
     enum class SimSelectionMode {
+        @SerializedName("OSDefault")
         OSDefault,
+        @SerializedName("RoundRobin")
         RoundRobin,
+        @SerializedName("Random")
         Random
     }
 
     enum class ProcessingOrder {
-        LIFO, FIFO
+        @SerializedName("LIFO")
+        LIFO,
+        @SerializedName("FIFO")
+        FIFO
     }
 
     private var version: Int

@@ -1,5 +1,6 @@
 package me.capcom.smsgateway.modules.gateway
 
+import com.google.gson.annotations.SerializedName
 import me.capcom.smsgateway.modules.settings.Exporter
 import me.capcom.smsgateway.modules.settings.Importer
 import me.capcom.smsgateway.modules.settings.KeyValueStorage
@@ -9,7 +10,9 @@ class GatewaySettings(
     private val storage: KeyValueStorage,
 ) : Exporter, Importer {
     enum class NotificationChannel {
+        @SerializedName("AUTO")
         AUTO,
+        @SerializedName("SSE_ONLY")
         SSE_ONLY,
     }
 

@@ -144,64 +144,94 @@ class GatewayApi(
 
     ///////////////////////////////////////////////////////////////////////////
     data class DeviceGetResponse(
+        @SerializedName("externalIp")
         val externalIp: String,
     )
 
     data class DeviceRegisterRequest(
+        @SerializedName("name")
         val name: String,
+        @SerializedName("pushToken")
         val pushToken: String?,
+        @SerializedName("simCards")
         val simCards: List<SimCard>,
+        @SerializedName("publicKey")
         val publicKey: String? = null,
+        @SerializedName("keyVersion")
         val keyVersion: Int? = null,
+        @SerializedName("pushTokenType")
         val pushTokenType: String? = null,
     )
 
     data class DeviceRegisterResponse(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("token")
         val token: String,
+        @SerializedName("login")
         val login: String,
+        @SerializedName("password")
         val password: String?,
     )
 
     data class DevicePatchRequest(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("pushToken")
         val pushToken: String?,
+        @SerializedName("publicKey")
         val publicKey: String?,
+        @SerializedName("keyVersion")
         val keyVersion: Int?,
+        @SerializedName("simCards")
         val simCards: List<SimCard>?,
+        @SerializedName("pushTokenType")
         val pushTokenType: String? = null,
     )
 
     data class MessagePatchRequest(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("state")
         val state: ProcessingState,
+        @SerializedName("recipients")
         val recipients: List<RecipientState>,
+        @SerializedName("states")
         val states: Map<ProcessingState, Date>
     )
 
     data class PasswordChangeRequest(
+        @SerializedName("currentPassword")
         val currentPassword: String,
+        @SerializedName("newPassword")
         val newPassword: String
     )
 
     data class GetUserCodeResponse(
+        @SerializedName("code")
         val code: String,
+        @SerializedName("validUntil")
         val validUntil: Date
     )
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     sealed class MessageContent {
         class Text(
+            @SerializedName("text")
             val text: String,
         ) : MessageContent()
 
         class Data(
+            @SerializedName("data")
             val data: String,
+            @SerializedName("port")
             val port: UShort,
         ) : MessageContent()
 
         class Mms(
+            @SerializedName("subject")
             val subject: String?,
+            @SerializedName("text")
             val text: String?,
             // Gson can leave this null when the field is omitted (text-only
             // MMS), despite the non-null Kotlin type. Normalize via the
@@ -213,14 +243,18 @@ class GatewayApi(
                 get() = _attachments.orEmpty()
 
             class Attachment(
+                @SerializedName("contentType")
                 val contentType: String,
+                @SerializedName("name")
                 val name: String?,
+                @SerializedName("data")
                 val data: String,
             )
         }
     }
 
     data class Message(
+        @SerializedName("id")
         val id: String,
         @SerializedName("textMessage")
         val _textMessage: MessageContent.Text?,
@@ -228,14 +262,23 @@ class GatewayApi(
         val _dataMessage: MessageContent.Data?,
         @SerializedName("mmsMessage")
         val _mmsMessage: MessageContent.Mms?,
+        @SerializedName("phoneNumbers")
         val phoneNumbers: List<String>,
+        @SerializedName("simNumber")
         val simNumber: Int?,
+        @SerializedName("withDeliveryReport")
         val withDeliveryReport: Boolean?,
+        @SerializedName("isEncrypted")
         val isEncrypted: Boolean?,
+        @SerializedName("validUntil")
         val validUntil: Date?,
+        @SerializedName("scheduleAt")
         val scheduleAt: Date?,
+        @SerializedName("priority")
         val priority: Byte?,
+        @SerializedName("state")
         val state: MessageState?,
+        @SerializedName("createdAt")
         val createdAt: Date?,
 
         @SerializedName("message")
@@ -250,8 +293,11 @@ class GatewayApi(
     }
 
     data class RecipientState(
+        @SerializedName("phoneNumber")
         val phoneNumber: String,
+        @SerializedName("state")
         val state: ProcessingState,
+        @SerializedName("error")
         val error: String?,
     )
 
@@ -286,8 +332,11 @@ class GatewayApi(
     }
 
     data class WebHook(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("url")
         val url: String,
+        @SerializedName("event")
         val event: WebHookEvent,
     )
 
@@ -304,10 +353,15 @@ class GatewayApi(
     }
 
     data class SimCard(
+        @SerializedName("slotIndex")
         val slotIndex: Int,
+        @SerializedName("simNumber")
         val simNumber: Int,
+        @SerializedName("phoneNumber")
         val phoneNumber: String?,
+        @SerializedName("carrierName")
         val carrierName: String?,
+        @SerializedName("iccid")
         val iccid: String?,
     )
 
@@ -319,23 +373,37 @@ class GatewayApi(
     }
 
     data class InboxMessage(
+        @SerializedName("id")
         val id: String,
+        @SerializedName("type")
         val type: String,
+        @SerializedName("sender")
         val sender: String,
+        @SerializedName("recipient")
         val recipient: String?,
+        @SerializedName("simNumber")
         val simNumber: Int?,
+        @SerializedName("content")
         val content: String,
+        @SerializedName("isEncrypted")
         val isEncrypted: Boolean = true,
+        @SerializedName("createdAt")
         val createdAt: Date,
+        @SerializedName("attachments")
         val attachments: List<InboxMessageAttachment>?,
     )
 
     data class InboxMessageAttachment(
+        @SerializedName("partId")
         val partId: Long,
+        @SerializedName("contentType")
         val contentType: String,
+        @SerializedName("name")
         val name: String,
+        @SerializedName("size")
         val size: Long?,
         // the E2E envelope of the encrypted attachment data, not base64
+        @SerializedName("data")
         val data: String,
     )
 }
